@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pro Agents Studio • Admin</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+
+  <!-- Soft kilit ekranı (Supabase gelene kadar geçici) -->
+  <div id="lock" class="lock-overlay">
+    <div class="lock-card">
+      <div class="lock-bolt">⚡</div>
+      <h1>Pro Agents <span>Studio</span></h1>
+      <p>Yönetim paneli — sadece Burak için.</p>
+      <input id="pwd" type="password" placeholder="Geçiş kodu..." autocomplete="off">
+      <button id="unlockBtn">Giriş</button>
+      <small id="lockErr"></small>
+      <small class="muted">Varsayılan kod: <code>burak2026</code>. studio.js içinden değiştirebilirsin. Gerçek auth Supabase ile Aşama 3'te gelecek.</small>
+    </div>
+  </div>
+
+  <!-- Asıl panel -->
+  <div id="studio" class="studio hidden">
+    <aside class="side">
+      <div class="side-brand">
+        <span class="bolt">⚡</span>
+        <span>Pro<b>Agents</b> <em>Studio</em></span>
+      </div>
+      <nav class="tabs">
+        <a href="#" class="tab active" data-tab="overview"><span>📊</span> Genel bakış</a>
+        <a href="#" class="tab" data-tab="blocklist"><span>🚫</span> Yasaklı kelimeler</a>
+        <a href="#" class="tab" data-tab="keywords"><span>🔑</span> Keyword izleri</a>
+        <a href="#" class="tab" data-tab="sources"><span>📡</span> Kaynak sağlığı</a>
+        <a href="#" class="tab" data-tab="logs"><span>🪵</span> Hata kayıtları</a>
+      </nav>
+      <div class="side-footer">
+        <a href="../" class="back">← Kullanıcı ekranına dön</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-head">
+        <h2 id="tabTitle">Genel bakış</h2>
+        <div class="env-badge">v0.4 • Yerel (kalıcılık Aşama 3'te gelecek)</div>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section class="tab-pane active" data-pane="overview">
+        <div class="stat-grid">
+          <div class="stat"><div class="stat-label">Keyword sayısı</div><div class="stat-value" id="sKw">—</div></div>
+          <div class="stat"><div class="stat-label">Yıldızlı haber</div><div class="stat-value" id="sStar">—</div></div>
+          <div class="stat"><div class="stat-label">Sunucu blocklist</div><div class="stat-value" id="sBl">—</div></div>
+          <div class="stat"><div class="stat-label">Son çekim</div><div class="stat-value" id="sFetch">—</div></div>
+        </div>
+        <div class="info-card">
+          <h3>Bu panel ne işe yarar?</h3>
+          <p>Kullanıcı ekranı "YouTube", burası "YouTube Studio". Sistemin kimliğini değiştirmek, yasaklı kelimeleri yönetmek, hangi kaynakların sağlıklı olduğunu izlemek ve kullanıcıların hangi keyword'leri en çok aradığını görmek buradan yapılır.</p>
+          <p><b>v0.4:</b> sadece görüntüleme + yerel eklemeler. <b>Aşama 3 (Supabase):</b> blocklist ve keyword istatistikleri sunucuda tutulur, gerçek auth gelir.</p>
+        </div>
+      </section>
+
+      <!-- BLOCKLIST -->
+      <section class="tab-pane" data-pane="blocklist">
+        <div class="info-card">
+          <h3>🚫 Sunucu blocklist'i (salt okunur)</h3>
+          <p>Bu liste <code>/api/_blocklist.js</code> dosyasında hardcoded. Düzenlemek için kodu güncellemen gerekir. Supabase gelince panelden düzenlenebilir olacak.</p>
+          <div id="blList" class="chip-list">Yükleniyor…</div>
+        </div>
+        <div class="info-card">
+          <h3>➕ Yerel ek blocklist</h3>
+          <p>Tarayıcına özel test listesi. Hemen etki eder ama deploy'a gitmez (başka kullanıcıları etkilemez).</p>
+          <div class="row">
+            <input id="blAdd" placeholder="Yeni yasaklı kelime (küçük harfle)...">
+            <button id="blAddBtn">Ekle</button>
+          </div>
+          <div id="blLocal" class="chip-list"></div>
+        </div>
+      </section>
+
+      <!-- KEYWORDS -->
+      <section class="tab-pane" data-pane="keywords">
+        <div class="info-card">
+          <h3>🔑 İzlenen keyword'ler</h3>
+          <p>Bu tarayıcıda kullanıcı olarak eklediğin tüm keyword'ler burada görünür. Aşama 3'te tüm kullanıcılardan gelen keyword sıklığı tablosu eklenecek (en çok aranan kelimeler, kaynak çeşitliliği vs.).</p>
+          <table class="tbl">
+            <thead><tr><th>#</th><th>Keyword</th><th>Renk</th><th>İşlem</th></tr></thead>
+            <tbody id="kwTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SOURCES -->
+      <section class="tab-pane" data-pane="sources">
+        <div class="info-card">
+          <h3>📡 Google News RSS sağlığı</h3>
+          <p>Bir test keyword'ü ile endpoint'i kontrol et. Yanıt kodunu, süreyi ve örnek veriyi görürsün.</p>
+          <div class="row">
+            <input id="srcTest" placeholder="Test keyword (ör: altın)" value="altın">
+            <button id="srcBtn">Test et</button>
+          </div>
+          <pre id="srcOut" class="out">(butona bas)</pre>
+        </div>
+        <div class="info-card">
+          <h3>🧪 Blocklist testi</h3>
+          <div class="row">
+            <input id="blTest" placeholder="Herhangi bir kelime yaz...">
+            <button id="blTestBtn">Test et</button>
+          </div>
+          <pre id="blTestOut" class="out">(butona bas)</pre>
+        </div>
+      </section>
+
+      <!-- LOGS -->
+      <section class="tab-pane" data-pane="logs">
+        <div class="info-card">
+          <h3>🪵 Yakın hatalar (bu tarayıcı)</h3>
+          <p>Aşama 3'te merkezi log toplama gelince, tüm kullanıcılardan gelen hatalar burada listelenecek.</p>
+          <div id="logList" class="log-list"><div class="muted">Henüz kayıt yok.</div></div>
+          <div class="row">
+            <button id="logClearBtn" class="ghost">Kayıtları temizle</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A1A1A">
+  <meta name="description" content="Pro Agents Borsa — Mini grafikler ve canlı fiyatlar">
+  <title>Pro Agents • Borsa</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="borsa.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="logo">
+      <span class="bolt">⚡</span>
+      <span class="brand">Pro<span class="brand-accent">Agents</span> <span class="sub-brand">Borsa</span></span>
+    </div>
+
+    <nav class="nav">
+      <a href="../" class="nav-item">
+        <span class="nav-icon">📰</span>
+        <span class="nav-text">Haberler</span>
+      </a>
+      <a href="#" class="nav-item active">
+        <span class="nav-icon">📈</span>
+        <span class="nav-text">Borsa</span>
+      </a>
+      <a href="../investor/" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Yatırım</span>
+      </a>
+    </nav>
+
+    <div id="authChipHost"
+         data-login-href="../investor/login.html"
+         data-studio-href="../studio/"></div>
+  </header>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="tick">Ticker yükleniyor…</span>
+    </div>
+  </div>
+
+  <!-- ============ MAIN ============ -->
+  <main class="borsa-main">
+
+    <!-- Üst başlık + Tazele -->
+    <div class="borsa-head">
+      <div>
+        <h1>Borsa Paneli</h1>
+        <p class="hint">Üstteki 3 grafiği ▾ ile değiştirebilirsin. Fiyatlar her dakika tazelenir.</p>
+      </div>
+      <button class="btn-ghost" id="btnRefresh" title="Tazele">↻ Tazele</button>
+    </div>
+
+    <!-- 3 MİNİ GRAFİK -->
+    <section class="charts-row">
+      <div class="chart-card" data-slot="0" data-default="USDTRY">
+        <div class="cc-head">
+          <button class="cc-symbol" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="cc-code">USDTRY</span>
+            <span class="cc-name">Dolar / TL</span>
+            <span class="cc-caret">▾</span>
+          </button>
+          <div class="cc-prices">
+            <span class="cc-price">—</span>
+            <span class="cc-change">—</span>
+          </div>
+        </div>
+        <div class="cc-canvas-wrap">
+          <canvas class="cc-canvas"></canvas>
+          <div class="cc-loading">Yükleniyor…</div>
+        </div>
+        <div class="cc-range">
+          <button class="rb active" data-range="1mo">1A</button>
+          <button class="rb" data-range="3mo">3A</button>
+          <button class="rb" data-range="6mo">6A</button>
+          <button class="rb" data-range="1y">1Y</button>
+          <button class="rb" data-range="5y">5Y</button>
+        </div>
+        <div class="cc-search" hidden>
+          <input type="text" class="cc-search-input" placeholder="Sembol ara: BTC, AAPL, TUPRS, Altın…">
+          <div class="cc-search-results"></div>
+        </div>
+      </div>
+
+      <div class="chart-card" data-slot="1" data-default="BTC">
+        <div class="cc-head">
+          <button class="cc-symbol" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="cc-code">BTC</span>
+            <span class="cc-name">Bitcoin</span>
+            <span class="cc-caret">▾</span>
+          </button>
+          <div class="cc-prices">
+            <span class="cc-price">—</span>
+            <span class="cc-change">—</span>
+          </div>
+        </div>
+        <div class="cc-canvas-wrap">
+          <canvas class="cc-canvas"></canvas>
+          <div class="cc-loading">Yükleniyor…</div>
+        </div>
+        <div class="cc-range">
+          <button class="rb active" data-range="1mo">1A</button>
+          <button class="rb" data-range="3mo">3A</button>
+          <button class="rb" data-range="6mo">6A</button>
+          <button class="rb" data-range="1y">1Y</button>
+          <button class="rb" data-range="5y">5Y</button>
+        </div>
+        <div class="cc-search" hidden>
+          <input type="text" class="cc-search-input" placeholder="Sembol ara…">
+          <div class="cc-search-results"></div>
+        </div>
+      </div>
+
+      <div class="chart-card" data-slot="2" data-default="XAUUSD">
+        <div class="cc-head">
+          <button class="cc-symbol" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="cc-code">XAUUSD</span>
+            <span class="cc-name">Altın (Ons)</span>
+            <span class="cc-caret">▾</span>
+          </button>
+          <div class="cc-prices">
+            <span class="cc-price">—</span>
+            <span class="cc-change">—</span>
+          </div>
+        </div>
+        <div class="cc-canvas-wrap">
+          <canvas class="cc-canvas"></canvas>
+          <div class="cc-loading">Yükleniyor…</div>
+        </div>
+        <div class="cc-range">
+          <button class="rb active" data-range="1mo">1A</button>
+          <button class="rb" data-range="3mo">3A</button>
+          <button class="rb" data-range="6mo">6A</button>
+          <button class="rb" data-range="1y">1Y</button>
+          <button class="rb" data-range="5y">5Y</button>
+        </div>
+        <div class="cc-search" hidden>
+          <input type="text" class="cc-search-input" placeholder="Sembol ara…">
+          <div class="cc-search-results"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRUPLU TABLOLAR -->
+    <section class="group-tables" id="groupTables">
+      <!-- JS ile dolacak -->
+    </section>
+
+    <!-- BİLGİ KARTI -->
+    <section class="info-card">
+      <strong>📊 Bu sayfa nasıl çalışır?</strong>
+      <ul>
+        <li><strong>Üstteki grafikler:</strong> ▾ butonuna tıkla → istediğin sembolü ara → grafik anında değişir. Seçimin tarayıcına kaydedilir, yarın aynı sembolleri görürsün.</li>
+        <li><strong>Aralık:</strong> 1A / 3A / 6A / 1Y / 5Y butonlarıyla zaman aralığını değiştir.</li>
+        <li><strong>Altın (TL):</strong> Gram / Çeyrek / Yarım / Tam altın değerleri Yahoo'daki Ons Altın × USD/TRY üzerinden anlık hesaplanır (Türk standardı: Çeyrek 1.75gr, Yarım 3.50gr, Tam 7.00gr).</li>
+        <li><strong>Liste kapsamı:</strong> Tüm BIST hisseleri • S&P 500, Nasdaq, Dow • BTC, ETH, BNB, Ripple • Altın/Gümüş/Platin • Dolar/Euro/Sterlin TL paritesi.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer-note">
+    📈 <strong>Pro Agents Borsa v0.8</strong> &nbsp;•&nbsp; 3 mini grafik + grup tabloları &nbsp;•&nbsp; © 2026 &nbsp;•&nbsp;
+    <a href="../" class="studio-link">← Haberler</a>
+  </footer>
+
+  <!-- Chart.js CDN — single file -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="borsa-symbols.js"></script>
+  <script src="borsa.js"></script>
+  <script src="../auth-chip.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A1A1A">
+  <meta name="description" content="Pro Agents Investor — Portföy takibi + rozet sistemi">
+  <title>Pro Agents Investor • Portföyüm</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="investor.css">
+
+  <!-- AUTH GUARD — Sayfa render olmadan önce çalışır -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('proagents.investor.auth');
+        var ok = false;
+        if (raw) {
+          var t = JSON.parse(raw);
+          if (t && t.expiresAt && new Date(t.expiresAt).getTime() > Date.now()) ok = true;
+        }
+        if (!ok) {
+          window.location.replace('./login.html');
+        }
+      } catch (_) {
+        window.location.replace('./login.html');
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="logo">
+      <span class="bolt">⚡</span>
+      <span class="brand">Pro<span class="brand-accent">Agents</span> <span class="sub-brand">Investor</span></span>
+    </div>
+
+    <nav class="nav">
+      <a href="../" class="nav-item"><span class="nav-icon">📰</span><span class="nav-text">Haberler</span></a>
+      <a href="#" class="nav-item active"><span class="nav-icon">📊</span><span class="nav-text">Portföyüm</span></a>
+    </nav>
+
+    <div class="header-right">
+      <div class="currency-switcher">
+        <button class="cur-btn active" data-cur="TRY">₺ TL</button>
+        <button class="cur-btn" data-cur="USD">$ USD</button>
+      </div>
+      <div id="authChipHost"
+           data-login-href="./login.html"
+           data-studio-href="../studio/"></div>
+    </div>
+  </header>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="tick">Ticker yükleniyor…</span>
+    </div>
+  </div>
+
+  <!-- ============ MAIN ============ -->
+  <main class="invest-main">
+
+    <!-- Portföy Özeti -->
+    <section class="portfolio-summary" id="portfolioSummary">
+      <div class="ps-card ps-primary">
+        <div class="ps-label">💰 Toplam Değer</div>
+        <div class="ps-value" id="psTotal">—</div>
+        <div class="ps-sub" id="psToday">—</div>
+      </div>
+      <div class="ps-card">
+        <div class="ps-label">📈 Açık K/Z</div>
+        <div class="ps-value" id="psPnl">—</div>
+        <div class="ps-sub" id="psPnlPct">—</div>
+      </div>
+      <div class="ps-card">
+        <div class="ps-label">💸 Gerçekleşen</div>
+        <div class="ps-value" id="psRealized">—</div>
+        <div class="ps-sub" id="psRealizedSub">satış kâr/zararı</div>
+      </div>
+      <div class="ps-card">
+        <div class="ps-label">📊 Pozisyon</div>
+        <div class="ps-value" id="psCount">0</div>
+        <div class="ps-sub" id="psUpdated">—</div>
+      </div>
+    </section>
+
+    <!-- Aksiyon Bar -->
+    <div class="invest-actions">
+      <button class="btn-primary" id="btnAddBuy">+ Alış Ekle</button>
+      <button class="btn-primary btn-sell" id="btnAddSell">− Satış Ekle</button>
+      <button class="btn-ghost" id="btnRefresh" title="Yenile">↻ Tazele</button>
+      <button class="btn-ghost" id="btnExport" title="JSON yedek">⬇ Yedekle</button>
+    </div>
+
+    <!-- Pozisyonlar Tablosu -->
+    <section class="positions-section">
+      <div class="section-head">
+        <h2>Pozisyonlarım</h2>
+        <span class="section-sub" id="positionsCount">—</span>
+      </div>
+
+      <div class="positions-table-wrap" id="positionsTableWrap">
+        <table class="positions-table" id="positionsTable">
+          <thead>
+            <tr>
+              <th>Sembol</th>
+              <th class="num">Adet</th>
+              <th class="num">Ort. Maliyet</th>
+              <th class="num">Anlık</th>
+              <th class="num">Değer</th>
+              <th class="num">K/Z</th>
+              <th class="num">Günlük</th>
+              <th class="num">Tutuyor</th>
+              <th>İşlem</th>
+            </tr>
+          </thead>
+          <tbody id="positionsTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="positions-empty" id="positionsEmpty" hidden>
+        <p>Henüz pozisyon yok. Yukarıdan <strong>+ Alış Ekle</strong> ile ilkini gir.</p>
+        <div class="quick-adds">
+          <span class="hint-label">Örnek:</span>
+          <button class="sugg" data-sym="TUPRS" data-name="Tüpraş">TUPRS</button>
+          <button class="sugg" data-sym="THYAO" data-name="Türk Hava Yolları">THYAO</button>
+          <button class="sugg" data-sym="ASELS" data-name="Aselsan">ASELS</button>
+          <button class="sugg" data-sym="AAPL" data-name="Apple">AAPL</button>
+          <button class="sugg" data-sym="MSFT" data-name="Microsoft">MSFT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hareketler -->
+    <section class="trades-section">
+      <div class="section-head">
+        <h2>Hareketler</h2>
+        <div class="date-filter" role="group" aria-label="Tarih filtresi">
+          <button class="dfilter active" data-range="1m">1 AY</button>
+          <button class="dfilter" data-range="3m">3 AY</button>
+          <button class="dfilter" data-range="6m">6 AY</button>
+          <button class="dfilter" data-range="all">TÜMÜ</button>
+        </div>
+      </div>
+
+      <div class="trades-table-wrap">
+        <table class="trades-table" id="tradesTable">
+          <thead>
+            <tr>
+              <th>Tarih</th>
+              <th>İşlem</th>
+              <th>Sembol</th>
+              <th class="num">Adet</th>
+              <th class="num">Fiyat</th>
+              <th class="num">Tutar</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tradesTbody"></tbody>
+        </table>
+      </div>
+
+      <div class="trades-empty" id="tradesEmpty" hidden>
+        <p>Bu aralıkta hareket yok. Filtreyi değiştir veya yeni işlem ekle.</p>
+      </div>
+    </section>
+
+    <!-- Rozet Rafı -->
+    <section class="badge-shelf">
+      <h2>🏆 Rozetlerim</h2>
+      <p class="shelf-hint">Rozetler otomatik hesaplanır. <strong>Kademeli rozet sistemi (Acemi → Uzman → Kapitalist)</strong> bir sonraki sürümde geliyor.</p>
+      <div class="badges" id="badgesList"></div>
+    </section>
+
+    <!-- Kullanım ipucu -->
+    <section class="tip-card">
+      <strong>💡 Nasıl çalışır?</strong>
+      <ul>
+        <li><strong>Sembol:</strong> Türk hisseleri için sadece <code>TUPRS</code>, <code>THYAO</code>, <code>ASELS</code> yazman yeter — biz arka planda <code>.IS</code> ekini kendimiz koyarız. ABD için <code>AAPL</code>, kripto için <code>BTC-USD</code>.</li>
+        <li><strong>AL / SAT:</strong> Aynı sembolden art arda alış/satış yapabilirsin. Ortalama maliyet ağırlıklı olarak hesaplanır. Pozisyonun tamamını satınca otomatik kapanır.</li>
+        <li><strong>Hareketler:</strong> Tüm işlemlerin tarih sırasıyla. 1 AY / 3 AY / 6 AY / TÜMÜ ile filtrele.</li>
+        <li><strong>Veri:</strong> Her şey tarayıcında. Yedeklemek için <kbd>⬇ Yedekle</kbd>.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ============ MODAL: AL/SAT ============ -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle">İşlem Ekle</h3>
+        <button class="modal-close" id="modalClose" aria-label="Kapat">×</button>
+      </div>
+      <div class="modal-body">
+
+        <div class="kind-toggle" role="group" aria-label="İşlem tipi">
+          <button type="button" class="kind-btn buy active" data-kind="buy">+ ALIŞ</button>
+          <button type="button" class="kind-btn sell" data-kind="sell">− SATIŞ</button>
+        </div>
+
+        <label class="field" style="position:relative;">
+          <span>Sembol</span>
+          <input type="text" id="inpSymbol" placeholder="TUPRS • AAPL • BTC-USD" maxlength="20" autocomplete="off" spellcheck="false">
+          <small class="field-hint" id="symbolHint">Türk hisseleri için <code>.IS</code> yazma — biz ekliyoruz.</small>
+          <div class="autocomplete" id="autocomplete" hidden></div>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Adet (Lot)</span>
+            <input type="number" id="inpQty" step="any" min="0" placeholder="100">
+          </label>
+          <label class="field">
+            <span>Birim Fiyat</span>
+            <input type="number" id="inpPrice" step="any" min="0" placeholder="250.00">
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Tarih</span>
+            <input type="date" id="inpDate">
+          </label>
+          <label class="field">
+            <span>Açıklama (opsiyonel)</span>
+            <input type="text" id="inpNote" placeholder="ör: 1Q raporu sonrası" maxlength="60">
+          </label>
+        </div>
+
+        <div class="modal-msg" id="modalMsg" hidden></div>
+        <div class="trade-preview" id="tradePreview" hidden></div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn-ghost" id="btnCancel">İptal</button>
+        <button class="btn-primary" id="btnSave">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer-note">
+    📊 <strong>Pro Agents Investor v0.7</strong> &nbsp;•&nbsp; AL/SAT + Hareketler + Auth &nbsp;•&nbsp; © 2026 &nbsp;•&nbsp;
+    <a href="../" class="studio-link">← Haberler</a>
+  </footer>
+
+  <script src="symbols.js"></script>
+  <script src="investor.js"></script>
+  <script src="../auth-chip.js"></script>
+</body>
+</html>

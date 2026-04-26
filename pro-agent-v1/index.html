@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A1A1A">
+  <meta name="description" content="Pro Agents — Kişisel İş Zekası Platformu">
+  <title>Pro Agents • Kişisel İş Zekası</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header">
+    <div class="logo">
+      <span class="bolt">⚡</span>
+      <span class="brand">Pro<span class="brand-accent">Agents</span></span>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <a href="#" class="nav-item active" data-tab="news">
+        <span class="nav-icon">📰</span>
+        <span class="nav-text">Haberler</span>
+      </a>
+      <a href="borsa/" class="nav-item" data-tab="borsa">
+        <span class="nav-icon">📈</span>
+        <span class="nav-text">Borsa</span>
+        <span class="soon" style="background:#E85D00;color:#fff;">YENİ</span>
+      </a>
+      <a href="investor/" class="nav-item" data-tab="invest">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Yatırım</span>
+      </a>
+    </nav>
+
+    <div class="currency-switcher" id="currencySwitcher">
+      <button class="cur-btn active" data-cur="TRY">₺ TL</button>
+      <button class="cur-btn" data-cur="USD">$ USD</button>
+      <button class="cur-btn" data-cur="EUR">€ EUR</button>
+    </div>
+
+    <div id="authChipHost"
+         data-login-href="./investor/login.html"
+         data-studio-href="./studio/"></div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Menü">☰</button>
+  </header>
+
+  <!-- ============ FX TICKER (her sayfada sabit) ============ -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="tick"><b>USD/TRY</b> 34.85 <span class="up">▲ 0.42%</span></span>
+      <span class="tick"><b>EUR/TRY</b> 37.92 <span class="up">▲ 0.28%</span></span>
+      <span class="tick"><b>GBP/TRY</b> 44.10 <span class="up">▲ 0.31%</span></span>
+      <span class="tick"><b>BIST 100</b> 10,245 <span class="down">▼ 1.15%</span></span>
+      <span class="tick"><b>Brent</b> 82.14 <span class="up">▲ 0.65%</span></span>
+      <span class="tick"><b>Altın (Ons)</b> 2,384 <span class="down">▼ 0.15%</span></span>
+      <span class="tick"><b>Gram Altın</b> 2,672 ₺ <span class="up">▲ 0.22%</span></span>
+      <span class="tick"><b>Gümüş</b> 31.20 <span class="up">▲ 1.80%</span></span>
+      <!-- Aynılar tekrar (kesintisiz akış için) -->
+      <span class="tick"><b>USD/TRY</b> 34.85 <span class="up">▲ 0.42%</span></span>
+      <span class="tick"><b>EUR/TRY</b> 37.92 <span class="up">▲ 0.28%</span></span>
+      <span class="tick"><b>GBP/TRY</b> 44.10 <span class="up">▲ 0.31%</span></span>
+      <span class="tick"><b>BIST 100</b> 10,245 <span class="down">▼ 1.15%</span></span>
+      <span class="tick"><b>Brent</b> 82.14 <span class="up">▲ 0.65%</span></span>
+      <span class="tick"><b>Altın (Ons)</b> 2,384 <span class="down">▼ 0.15%</span></span>
+      <span class="tick"><b>Gram Altın</b> 2,672 ₺ <span class="up">▲ 0.22%</span></span>
+      <span class="tick"><b>Gümüş</b> 31.20 <span class="up">▲ 1.80%</span></span>
+    </div>
+  </div>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- SIDEBAR: KEYWORDS -->
+    <aside class="sidebar">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>🔑 Anahtar Kelimelerim</h3>
+          <span class="count" id="kwCount">0</span>
+        </div>
+        <div class="keywords" id="keywords"></div>
+        <div class="add-keyword">
+          <input type="text" id="newKeyword" placeholder="Yeni kelime ekle..." maxlength="40">
+          <button id="addKeywordBtn" aria-label="Ekle">+</button>
+        </div>
+        <p class="hint">Kelimeye tıkla → sadece onun haberleri. × ile silersin.</p>
+        <div class="suggestions" id="suggestions">
+          <span class="hint-label">Örnek:</span>
+          <button class="sugg" data-kw="Tüpraş">Tüpraş</button>
+          <button class="sugg" data-kw="nadir toprak elementleri">nadir toprak elementleri</button>
+          <button class="sugg" data-kw="altın">altın</button>
+          <button class="sugg" data-kw="AAPL">AAPL</button>
+          <button class="sugg" data-kw="metal fiyatları">metal fiyatları</button>
+        </div>
+      </div>
+
+      <div class="stage-info">
+        <strong>⚡ v0.5: Canlı RSS + Görsel + Ticker</strong>
+        <p>Haberler OpenGraph görseliyle, ticker Yahoo Finance'ten canlı. Keyword'e tıkla → süzme, × → silme. Sıradaki: Claude AI 2 cümlelik özet (Aşama 2-B).</p>
+      </div>
+    </aside>
+
+    <!-- FEED -->
+    <section class="feed">
+      <div class="feed-head">
+        <div class="feed-title">
+          <h2>Canlı Haber Akışı</h2>
+          <button class="refresh-btn" id="refreshBtn" title="Yenile">
+            <span class="refresh-icon">↻</span>
+          </button>
+        </div>
+        <div class="filters">
+          <div class="view-toggle" role="group" aria-label="Görünüm tercihi">
+            <button class="view-btn active" data-view="grid" title="Kart görünümü" aria-label="Kart görünümü">▦</button>
+            <button class="view-btn" data-view="list" title="Liste görünümü" aria-label="Liste görünümü">☰</button>
+          </div>
+          <button class="filter active" data-filter="all">Tümü</button>
+          <button class="filter" data-filter="high">🔴 Yüksek</button>
+          <button class="filter" data-filter="mid">🟡 Orta</button>
+          <button class="filter" data-filter="low">🟢 Düşük</button>
+          <button class="filter star-filter" data-filter="starred">⭐ Yıldızlı</button>
+        </div>
+      </div>
+      <div class="news-grid" id="newsList"></div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER NOTE ============ -->
+  <footer class="footer-note">
+    ⚡ <strong>Pro Agents v0.5</strong> &nbsp;•&nbsp; Canlı RSS + Görsel + Ticker &nbsp;•&nbsp; Burak © 2026 &nbsp;•&nbsp;
+    <a href="/studio/" class="studio-link">🛠 Studio</a>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="auth-chip.js"></script>
+</body>
+</html>

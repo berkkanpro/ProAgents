@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A1A1A">
+  <meta name="description" content="Pro Agents Investor — Üye Girişi">
+  <title>Pro Agents Investor • Giriş</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="investor.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .auth-shell {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: #1F1F1F;
+      border: 1px solid #2A2A2A;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+    }
+    .auth-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .auth-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .auth-head h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #EAEAEA;
+      font-weight: 700;
+    }
+    .auth-head h1 .investor-tag {
+      color: #E85D00;
+      font-size: 14px;
+      font-weight: 500;
+      display: block;
+      margin-top: 4px;
+      letter-spacing: 0.05em;
+    }
+    .auth-head p {
+      color: #999;
+      font-size: 13px;
+      margin: 8px 0 0;
+      line-height: 1.5;
+    }
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .auth-msg {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .auth-msg.error { background: rgba(231,76,60,0.12); color: #FF8C7A; border: 1px solid rgba(231,76,60,0.25); }
+    .auth-msg.info  { background: rgba(52,152,219,0.12); color: #6BB6E8; border: 1px solid rgba(52,152,219,0.25); }
+    .auth-submit {
+      background: linear-gradient(135deg, #E85D00, #F39C12);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      margin-top: 4px;
+    }
+    .auth-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(232,93,0,0.35); }
+    .auth-links {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      font-size: 13px;
+    }
+    .auth-links a {
+      color: #B0B0B0;
+      text-decoration: none;
+      transition: color 0.12s;
+    }
+    .auth-links a:hover { color: #E85D00; }
+    .auth-divider {
+      border-top: 1px dashed #2A2A2A;
+      margin: 22px 0 16px;
+    }
+    .auth-test-hint {
+      font-size: 11px;
+      color: #707070;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .auth-test-hint code {
+      background: #2A2A2A;
+      color: #F39C12;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-family: 'SF Mono', Menlo, monospace;
+      font-size: 10.5px;
+    }
+    .back-news {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+    }
+    .back-news a {
+      color: #888;
+      text-decoration: none;
+    }
+    .back-news a:hover { color: #E85D00; }
+
+    /* Coming Soon overlay */
+    .soon-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+      animation: fadeIn 0.15s ease-out;
+    }
+    .soon-modal[hidden] { display: none; }
+    .soon-card {
+      background: #1F1F1F;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 36px 28px 28px;
+      text-align: center;
+      max-width: 360px;
+      width: 100%;
+      animation: slideUp 0.2s ease-out;
+    }
+    .soon-emoji { font-size: 56px; margin-bottom: 12px; line-height: 1; }
+    .soon-card h3 { margin: 0 0 8px; color: #EAEAEA; font-size: 22px; }
+    .soon-card .err-code { font-size: 12px; color: #E85D00; letter-spacing: 0.15em; margin-bottom: 14px; font-weight: 600; }
+    .soon-card p { color: #B0B0B0; font-size: 14px; line-height: 1.55; margin: 0 0 22px; }
+    .soon-card button {
+      background: #2A2A2A;
+      color: #EAEAEA;
+      border: 1px solid #3A3A3A;
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .soon-card button:hover { background: #353535; border-color: #E85D00; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">
+      <span class="bolt">⚡</span>
+      <span class="brand">Pro<span class="brand-accent">Agents</span> <span class="sub-brand">Investor</span></span>
+    </div>
+    <nav class="nav">
+      <a href="../" class="nav-item"><span class="nav-icon">📰</span><span class="nav-text">Haberler</span></a>
+    </nav>
+  </header>
+
+  <main class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-head">
+        <span class="auth-icon">🔐</span>
+        <h1>Giriş Yap <span class="investor-tag">PRO AGENTS INVESTOR</span></h1>
+        <p>Portföyüne ulaşmak için giriş yap. Verilerin yalnızca senin tarayıcında.</p>
+      </div>
+
+      <form class="auth-form" id="authForm" autocomplete="off">
+        <label class="field">
+          <span>E-posta veya Kullanıcı Adı</span>
+          <input type="text" id="inpEmail" placeholder="ornek@proagents.com.tr" autocomplete="username" required>
+        </label>
+        <label class="field">
+          <span>Şifre</span>
+          <input type="password" id="inpPwd" placeholder="••••••••" autocomplete="current-password" required>
+        </label>
+        <div class="auth-msg" id="authMsg" hidden></div>
+        <button type="submit" class="auth-submit">Giriş Yap →</button>
+      </form>
+
+      <div class="auth-links">
+        <a href="#" id="lnkForgot">Şifremi unuttum</a>
+        <a href="#" id="lnkRegister">Üye Ol</a>
+      </div>
+
+      <div class="auth-divider"></div>
+      <div class="auth-test-hint">
+        🧪 Beta erişim — Burak'ın hesabı:<br>
+        <code>burak@proagents.com.tr</code> / <code>burak2026</code>
+      </div>
+
+      <div class="back-news">
+        <a href="../">← Haber akışına dön</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- 404 / Henüz Açılmadık modal -->
+  <div class="soon-modal" id="soonModal" hidden>
+    <div class="soon-card">
+      <div class="soon-emoji" id="soonEmoji">🚧</div>
+      <div class="err-code">404 — HENÜZ AÇILMADIK</div>
+      <h3 id="soonTitle">Üye alımları henüz başlamadı</h3>
+      <p id="soonText">Pro Agents Investor şu an kapalı beta. Yakında hesap açma ekranı buraya gelecek. Şimdilik beta erişimle test ediyoruz. 😊</p>
+      <button id="soonClose">Tamam, anladım</button>
+    </div>
+  </div>
+
+  <footer class="footer-note">
+    🔐 <strong>Pro Agents Investor</strong> &nbsp;•&nbsp; Beta Giriş &nbsp;•&nbsp; © 2026
+  </footer>
+
+  <script src="login.js"></script>
+</body>
+</html>
